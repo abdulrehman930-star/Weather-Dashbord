@@ -1,38 +1,268 @@
-.App {
-  text-align: center;
-}
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* ===================== CSS START ===================== */
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.dashboard {
   display: flex;
-  flex-direction: column;
+  background: #f4f7fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  background: white;
+  padding: 25px;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 22px;
+  color: #2c3e50;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 12px 0;
+  color: #555;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.sidebar ul li a{
+  text-decoration: none;
+  color: #333;
+}
+
+.sidebar ul li:hover {
+  color: #3498db;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  margin-right: 10px;
+  outline: none;
+}
+
+.search-box button {
+  padding: 10px 20px;
+  border-radius: 25px;
+  background: #3498db;
   color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.search-box button:hover {
+  background: #217dbb;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.cards-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  flex: 1;
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #ff6a6a, #ff9b9b); /* default gradient */
+}
+
+/* Custom gradients per card */
+.weather-card {
+  background: linear-gradient(135deg, #ff914d, #ffce5c); /* orange-yellow */
+}
+
+.air-card {
+  background: linear-gradient(135deg, #4facfe, #00f2fe); /* blue-cyan */
+}
+
+.predict-card:nth-child(1) {
+  background: linear-gradient(135deg, #ff6a6a, #ff9b9b); /* red */
+}
+.predict-card:nth-child(2) {
+  background: linear-gradient(135deg, #4facfe, #00f2fe); /* blue */
+}
+.predict-card:nth-child(3) {
+  background: linear-gradient(135deg, #43e97b, #38f9d7); /* green */
+}
+.predict-card:nth-child(4) {
+  background: linear-gradient(135deg, #fa709a, #fee140); /* pink-yellow */
+}
+.predict-card:nth-child(5) {
+  background: linear-gradient(135deg, #f6d365, #fda085); /* soft orange */
+}
+
+
+.weather-card h2 {
+  margin-top: 15px;
+  font-size: 22px;
+  color: #333;
+}
+
+.temp {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.details-row {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.air-card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.prediction {
+  margin-top: 20px;
+}
+
+.prediction-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.predict-card {
+  background: white;
+  padding: 15px;
+  flex: 1;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  font-size: 15px;
+  color: #444;
+}
+
+.spinner {
+  margin: 20px auto;
+  border: 5px solid #ddd;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===================== CSS END ===================== */
+
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+
+@media (max-width: 1024px) {
+  .cards-row {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .prediction-row {
+    flex-wrap: wrap;
+  }
+
+  .predict-card {
+    flex: 1 1 calc(50% - 10px);
   }
 }
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 20px;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .cards-row {
+    flex-direction: column;
+  }
+
+  .weather-card, .air-card {
+    width: 100%;
+  }
+
+  .prediction-row {
+    flex-direction: column;
+  }
+
+  .predict-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .temp {
+    font-size: 32px;
+  }
+
+  .search-box input {
+    width: 100%;
+    margin: 0 0 10px 0;
+  }
+
+  .search-box button {
+    width: 100%;
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+  }
+
+  .predict-card {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+/* ===================== END RESPONSIVE ===================== */
